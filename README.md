@@ -22,6 +22,7 @@ Prerequisites:
 - The Humanitec Operator is installed on the cluster, either beforehand or in the same configuration as the module. See [Installation order](#installation-order)
 - If you use Workload Identity, [Workload Identity Federation for GKE](https://cloud.google.com/kubernetes-engine/docs/how-to/workload-identity) is enabled on the GKE cluster and on the node pool running the Operator
 - For an Environment-local secret store, the Environment namespace exists
+- The credentials of the `kubernetes` provider can `list` CustomResourceDefinitions (resource `customresourcedefinitions` in the API group `apiextensions.k8s.io`) cluster-wide, which requires a ClusterRole bound by a ClusterRoleBinding. The module looks up the `SecretStore` CRD on every plan, see [Installation order](#installation-order). If the credentials are restricted to some namespaces, the plan fails with `Forbidden`
 
 The module requires a `google` provider that is allowed to manage IAM role bindings and, for the default store, custom roles on the Google Cloud project of the Secret Manager. Depending on the configuration, it also creates or reads Google service accounts, and reads the Google Cloud project of the GKE cluster. The module reads the `project` configured in the provider as the fallback for `secret_manager_project_id` and `gke_project_id`.
 
